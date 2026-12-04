@@ -1,6 +1,6 @@
 # BrowserBox on one host through a quick tunnel
 
-**Draft, tested only through installation and the missing-licence step.** The licensed `cf-run` path, login, audio, DevTools, and teardown of a running instance have not been tested here. BrowserBox is separately licensed; [request an evaluation key](https://browserbox.io/go/gh-recipe-tunnel?to=evaluate).
+**Draft: the licensed tunnel returned HTTP 200, but the SSH-only UFW check failed.** On a disposable Ubuntu 24.04 host on 2026-12-04, installation, certification, tunnel startup, an external HTTPS request to the private login link, and teardown completed. Starting BrowserBox added public UFW allow rules for TCP 8886-8890 on IPv4 and IPv6; those rules remained after teardown. An independent provider firewall was configured to deny those inbound ports throughout. A browser session, audio, and DevTools were not tested. BrowserBox is separately licensed; [request an evaluation key](https://browserbox.io/go/gh-recipe-tunnel?to=evaluate).
 
 This recipe uses a dedicated Ubuntu 24.04 VPS and BrowserBox's `bbx cf-run` command, which starts a Cloudflare quick tunnel using `cloudflared`. No Cloudflare account or domain is required. The tunnel URL is public to anyone who has it; the BrowserBox login link contains a reusable bearer token. Keep it private. Quick tunnels are temporary, change address on restart, and are intended for testing, not production. See [Cloudflare's quick tunnel limits](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/).
 
@@ -32,7 +32,7 @@ Expected final lines include `Status: active`, `deny (incoming)` and `Install co
 
 ## Certify and start
 
-These commands are the documented CLI path, but require a valid key and were not exercised in this test. On the host:
+These commands require a valid key. On the host:
 
 ```sh
 sudo -iu bbx
@@ -48,11 +48,11 @@ BBX_EXTERNAL_TLS=true bbx cf-run --port 8888 --background
 cat ~/.config/dosaygo/bbpro/login.link
 ```
 
-Expected: an HTTPS login link on `trycloudflare.com` containing a token. Do not paste it into logs or tickets. Open it from another device and test the browser, audio and DevTools. The link is removed when the tunnel stops and can change when it restarts. See [the tunnel command reference](https://docs.browserbox.io/tunnels/). `cf-run` is the BrowserBox-managed tunnel mode; do not substitute one generic single-origin proxy for its service routing. The exact behaviour and service coverage still require a licensed test.
+Expected: an HTTPS login link on `trycloudflare.com` containing a token. Do not paste it into logs or tickets. Open it from another device and test the browser, audio and DevTools. The link is removed when the tunnel stops and can change when it restarts. See [the tunnel command reference](https://docs.browserbox.io/tunnels/). `cf-run` is the BrowserBox-managed tunnel mode; do not substitute one generic single-origin proxy for its service routing. The HTTP check does not establish that every service or browser interaction works.
 
 ## Verify the firewall from another machine
 
-On the host, run `sudo ufw status verbose`: expect `Status: active`, `deny (incoming)` and only the intended SSH allow rule. From a separate internet connection, scan the public IPv4 address while the instance is running:
+On the host, run `sudo ufw status verbose`. In our licensed test it showed `Status: active` and `deny (incoming)`, but also public allow rules for TCP 8886-8890 after startup. Do not rely on UFW alone; keep the independent provider firewall in place and inspect the rules after startup and teardown. From a separate internet connection, scan the public IPv4 address while the instance is running:
 
 ```sh
 nmap -Pn -sT -p 5888,8885-8890 YOUR_VPS_IPV4
@@ -68,6 +68,6 @@ This destroys BrowserBox configuration, website data, and the `bbx` home. Back u
 bash teardown.sh --delete-browserbox
 ```
 
-Expected: `BrowserBox removed; UFW remains enabled.` The script checks that the CLI was removed and supplies the extra uninstall confirmations. It leaves UFW active, the SSH rule, system packages, installer-created groups and other system changes in place. The running-instance stop path is untested. Destroy the dedicated VPS and remove its provider firewall when finished if you no longer need them.
+Expected: `BrowserBox removed; UFW remains enabled.` The script checks that the CLI was removed and supplies the extra uninstall confirmations. It leaves UFW active, the SSH rule, system packages, installer-created groups and other system changes in place. The running-instance stop and uninstall completed in the licensed test, but the extra public UFW rules remained. Destroy the dedicated VPS and remove its provider firewall when finished if you no longer need them.
 
 The recipe is MIT licensed; BrowserBox is governed by its own licence.
