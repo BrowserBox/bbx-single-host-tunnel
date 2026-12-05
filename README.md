@@ -2,6 +2,8 @@
 
 **Draft: the licensed tunnel returned HTTP 200, but the SSH-only UFW check failed.** On a disposable Ubuntu 24.04 host on 2026-12-04, installation, certification, tunnel startup, an external HTTPS request to the private login link, and teardown completed. Starting BrowserBox added public UFW allow rules for TCP 8886-8890 on IPv4 and IPv6; those rules remained after teardown. An independent provider firewall was configured to deny those inbound ports throughout. A browser session, audio, and DevTools were not tested. BrowserBox is separately licensed; [request an evaluation key](https://browserbox.io/go/gh-recipe-tunnel?to=evaluate).
 
+See the [guide to running browser agents on your own server](https://browserbox.io/guides/run-browser-agents-own-server).
+
 This recipe uses a dedicated Ubuntu 24.04 VPS and BrowserBox's `bbx cf-run` command, which starts a Cloudflare quick tunnel using `cloudflared`. No Cloudflare account or domain is required. The tunnel URL is public to anyone who has it; the BrowserBox login link contains a reusable bearer token. Keep it private. Quick tunnels are temporary, change address on restart, and are intended for testing, not production. See [Cloudflare's quick tunnel limits](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/).
 
 ## Before starting
