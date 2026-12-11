@@ -1,6 +1,8 @@
 # BrowserBox on one host through a quick tunnel
 
-**Draft: the licensed tunnel returned HTTP 200, but the SSH-only UFW check failed.** On a disposable Ubuntu 24.04 host on 2026-12-04, installation, certification, tunnel startup, an external HTTPS request to the private login link, and teardown completed. Starting BrowserBox added public UFW allow rules for TCP 8886-8890 on IPv4 and IPv6; those rules remained after teardown. An independent provider firewall was configured to deny those inbound ports throughout. A browser session, audio, and DevTools were not tested. BrowserBox is separately licensed; [request an evaluation key](https://browserbox.io/go/gh-recipe-tunnel?to=evaluate).
+**Draft: the licensed tunnel returned HTTP 200, but the SSH-only UFW check failed.** On a disposable Ubuntu 24.04 host on 2026-12-04, installation, certification, tunnel startup, an external HTTPS request to the private login link, and teardown completed. Starting BrowserBox added public UFW allow rules for TCP 8886-8890 on IPv4 and IPv6; those rules remained after teardown. An independent provider firewall was configured to deny those inbound ports throughout. A browser session, audio, and DevTools were not tested.
+
+**Need a BrowserBox key for this host?** BrowserBox will not start without one. Commercial is $119/seat/year. To try it first: $20/seat for 7 days with any email (refunded when you buy), or $5 for 14 days with a company domain. [**Get your product key**](https://browserbox.io/go/gh-recipe-tunnel-readme-key?to=evaluate)
 
 See the [guide to running browser agents on your own server](https://browserbox.io/guides/run-browser-agents-own-server).
 
